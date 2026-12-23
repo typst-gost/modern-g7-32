@@ -40,7 +40,12 @@
     counter(figure.where(kind: raw)).update(0)
     counter(math.equation).update(0)
 
-    if query(<modern-g7-32-parameters>).first().value.add-pagebreaks {
+    let parameters = query(<modern-g7-32-parameters>)
+    assert(
+      parameters.len() > 0,
+      message: "Не найдены параметры шаблона. Примените шаблон перед приложениями: #show: gost.with(...)",
+    )
+    if parameters.first().value.add-pagebreaks {
       pagebreak(weak: true)
     }
     it
